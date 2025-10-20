@@ -1,0 +1,17 @@
+{{- if (index .Values "global" "vmagent" "enabled") }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scrape-config-cm
+data:
+  scrape.yml: |
+    global:
+{{- .Files.Get "files/vmagent-configs/global/global.yaml" | fromYaml | toYaml | nindent 6 }}
+    scrape_configs:
+{{- include "k8s-scrape.config" . | nindent 4 }}
+{{- include "self-scrapes.config" . | nindent 4 }}
+{{- $rules := .Files.Glob "files/vmagent-configs/scrape-configs/*.yaml" }}
+{{- range $path, $content := $rules }}
+{{ $content | toString | indent 4 }}
+{{- end }}
+{{- end }}

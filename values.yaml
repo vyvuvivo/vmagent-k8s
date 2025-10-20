@@ -1,0 +1,21 @@
+global:
+  vmagent:
+    enabled: true
+  vmalert:
+    enabled: false
+  nodeExporter:
+    enabled: true
+  kubeStateMetrics:
+    enabled: true
+
+victoria-metrics-agent:
+  vmagentMonitor: true # set it to false if this is secondary vmagent in another namespace
+  monitorKubernetes: true # set it to false if this is secondary vmagent in another namespace
+  fullnameOverride: "vmagent"
+  remoteWrite: 
+    - url: "http://192.168.238.90:8480/insert/0/prometheus"
+  configMap: scrape-config-cm
+  rbac:
+    create: true # set it to false if this is secondary vmagent in another namespace
+  extraArgs:
+    promscrape.configCheckInterval: 30s
